@@ -44,6 +44,13 @@ def main() -> int:
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as f:
         f.write(text)
+    # Read back what landed on disk: the file the judge grades must be
+    # byte for byte the pinned sentence, not just what we intended to write.
+    with open(OUTPUT_PATH, encoding="utf-8") as f:
+        written = f.read()
+    if written != text:
+        print("read-back mismatch on /output/entry.txt", file=sys.stderr)
+        return 1
     print(f"wrote {OUTPUT_PATH} ({len(text)} chars, sha256 {digest})")
     return 0
 
